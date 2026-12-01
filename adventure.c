@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 int main(void){
-    char buf[64];
+    char buf[64]; int shovel=0;
     printf("Poor boy seeks treasure.\n");
     printf("Choose path (left/right): ");
     fgets(buf,sizeof buf,stdin);
@@ -10,14 +10,18 @@ int main(void){
         printf("Cave! Enter (y/n): ");
         fgets(buf,sizeof buf,stdin);
         if(buf[0]=='y'){
-            printf("Avoid pitfall? (jump/climb): ");
+            printf("Evil owl attacks! Fight (y/n): ");
             fgets(buf,sizeof buf,stdin);
-            if(strncmp(buf,"jump",4)==0){
+            if(buf[0]=='y'){
+                printf("You scare owl. Find shovel? (y/n): ");
+                fgets(buf,sizeof buf,stdin);
+                if(buf[0]=='y') shovel=1;
                 printf("Bridge puzzle (1/2/3): ");
                 fgets(buf,sizeof buf,stdin);
-                if(buf[0]=='2') printf("Golden apple found!\n");
+                if(buf[0]=='2' && shovel) printf("Dig and find golden apple!\n");
+                else if(buf[0]=='2') printf("Need shovel to dig.\n");
                 else printf("Trapdoor! Game over.\n");
-            } else printf("You fall into pit.\n");
+            } else printf("Owl takes you.\n");
         } else printf("You leave empty-handed.\n");
     } else {
         printf("Forest stream. Examine? (y/n): ");
