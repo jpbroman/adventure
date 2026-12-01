@@ -9,13 +9,21 @@ int main(void){
     if(strncmp(buf,"left",4)==0){
         printf("You found a cave! Enter (y/n): ");
         fgets(buf,sizeof buf,stdin);
-        if(buf[0]=='y') printf("Treasure found!\n");
-        else printf("You leave empty-handed.\n");
+        if(buf[0]=='y'){
+            printf("Avoid pitfall? (jump/climb): ");
+            fgets(buf,sizeof buf,stdin);
+            if(strncmp(buf,"jump",4)==0) printf("You jump over pit. Treasure found!\n");
+            else printf("You fall into pit.\n");
+        } else printf("You leave empty-handed.\n");
     } else {
-        printf("Bandits! Run (y/n): ");
+        printf("Forest stream. Examine? (y/n): ");
         fgets(buf,sizeof buf,stdin);
-        if(buf[0]=='y') printf("You escape.\n");
-        else printf("Captured.\n");
+        if(buf[0]=='y'){
+            printf("Look behind waterfall? (y/n): ");
+            fgets(buf,sizeof buf,stdin);
+            if(buf[0]=='y') printf("Hidden treasure behind waterfall!\n");
+            else printf("You miss treasure.\n");
+        } else printf("Bandits capture you.\n");
     }
     return 0;
 }
