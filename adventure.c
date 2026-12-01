@@ -12,7 +12,7 @@ int main(void){
         if(buf[0]=='y'){
             printf("Avoid pitfall? (jump/climb): ");
             fgets(buf,sizeof buf,stdin);
-            if(strncmp(buf,"jump",4)==0) printf("You jump over pit. Treasure found!\n");
+            if(strncmp(buf,"jump",4)==0) printf("You jump over pit. Golden apple found!\n");
             else printf("You fall into pit.\n");
         } else printf("You leave empty-handed.\n");
     } else {
