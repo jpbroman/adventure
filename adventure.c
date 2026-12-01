@@ -35,6 +35,8 @@ int main(void){
                 else printf("Trapdoor! Game over.\n");
             } else printf("Owl takes you.\n");
         } else printf("You leave empty-handed.\n");
+    } else if(strncmp(buf,"left",4)!=0 && strncmp(buf,"right",5)!=0){
+        printf("What?\n");
     } else {
         printf("Forest stream. Examine? (y/n): ");
         fgets(buf,sizeof buf,stdin);
