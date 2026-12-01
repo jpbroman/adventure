@@ -16,9 +16,14 @@ int main(void){
                 printf("You scare owl. Find shovel? (y/n): ");
                 fgets(buf,sizeof buf,stdin);
                 if(buf[0]=='y') shovel=1;
+                printf("Climb tree for key? (y/n): ");
+                fgets(buf,sizeof buf,stdin);
+                int key=0;
+                if(buf[0]=='y') key=1;
                 printf("Bridge puzzle (1/2/3): ");
                 fgets(buf,sizeof buf,stdin);
-                if(buf[0]=='2' && shovel) printf("Dig and find golden apple!\n");
+                if(buf[0]=='2' && shovel && key) printf("Unlock box and find golden apple!\n");
+                else if(buf[0]=='2' && shovel) printf("Need key to unlock box.\n");
                 else if(buf[0]=='2') printf("Need shovel to dig.\n");
                 else printf("Trapdoor! Game over.\n");
             } else printf("Owl takes you.\n");
