@@ -4,6 +4,8 @@
 int main(void){
     char buf[64]; int shovel=0;
     printf("Poor boy seeks treasure.\n");
+    const char* descs[]={"Mist rolls in.","Birds sing.","Wind howls."};
+    printf("%s\n", descs[rand()%3]);
     printf("Choose path (left/right): ");
     fgets(buf,sizeof buf,stdin);
     if(strncmp(buf,"left",4)==0){
